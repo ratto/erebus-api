@@ -27,6 +27,15 @@ describe('app <-> API routes', () => {
     expect(getHealth).toHaveBeenCalledOnce();
   });
 
+  it('mounts the documentation under /api/docs', async () => {
+    const response = await request(createApp({ get } as unknown as Container)).get(
+      '/api/docs/openapi.json',
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveProperty(['paths', '/health']);
+  });
+
   it('no longer answers GET /api/hello', async () => {
     const response = await request(createApp({ get } as unknown as Container)).get('/api/hello');
 

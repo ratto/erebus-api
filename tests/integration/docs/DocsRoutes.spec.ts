@@ -20,11 +20,30 @@ describe('docs routes <-> Swagger UI', () => {
     expect(response.headers['location']).toBe('/api/docs/');
   });
 
-  it('redirects index.html to the page, away from the sample of swagger-ui-dist', async () => {
-    const response = await request(app).get('/api/docs/index.html');
+  it.each([
+    '/api/docs/index.html',
+    '/api/docs/%69ndex.html',
+    '/api/docs/index%2Ehtml',
+    '/api/docs//index.html',
+    '/api/docs/./index.html',
+    '/api/docs/INDEX.HTML',
+    '/api/docs/swagger-initializer.js',
+  ])('does not serve the sample page of swagger-ui-dist at %s', async (url) => {
+    const response = await request(app).get(url);
 
-    expect(response.status).toBe(301);
-    expect(response.headers['location']).toBe('./');
+    expect(response.status).toBe(404);
+  });
+
+  it.each([
+    'favicon-16x16.png',
+    'favicon-32x32.png',
+    'swagger-ui-bundle.js',
+    'swagger-ui-standalone-preset.js',
+    'swagger-ui.css',
+  ])('serves the page asset %s', async (asset) => {
+    const response = await request(app).get(`/api/docs/${asset}`);
+
+    expect(response.status).toBe(200);
   });
 
   it('serves the Swagger UI page', async () => {
