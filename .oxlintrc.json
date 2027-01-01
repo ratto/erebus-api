@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "node", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    // reflect-metadata is a polyfill that only works as a side-effect import.
+    "import/no-unassigned-import": ["error", { "allow": ["reflect-metadata"] }]
+  },
+  "overrides": [
+    {
+      // Partial test doubles (e.g. an Express response) need type assertions.
+      "files": ["tests/**/*.ts"],
+      "rules": {
+        "typescript/no-unsafe-type-assertion": "off",
+        "typescript/no-unsafe-class-instance-assignment": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["node_modules/**", "dist/**", "coverage/**"]
+}
