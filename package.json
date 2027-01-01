@@ -19,13 +19,16 @@
     "express": "^5.3.0",
     "inversify": "^8.3.1",
     "knex": "^3.3.0",
-    "reflect-metadata": "^0.2.2"
+    "reflect-metadata": "^0.2.2",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/supertest": "^7.2.1",
+    "@types/swagger-ui-express": "^4.1.8",
     "nodemon": "^3.1.15",
+    "openapi-types": "^13.1.1",
     "oxlint": "^1.100.0",
     "oxlint-tsgolint": "^7.1.2000",
     "supertest": "^7.3.2",
@@ -34,5 +37,8 @@
   },
   "engines": {
     "node": ">=26"
+  },
+  "scarfSettings": {
+    "enabled": false
   }
 }

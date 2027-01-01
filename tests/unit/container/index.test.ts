@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createContainer } from '../../../src/container/index.js';
 import { TYPES } from '../../../src/container/types.js';
-import { HelloController } from '../../../src/controllers/HelloController.js';
-import { HelloService } from '../../../src/services/HelloService.js';
+import { HealthController } from '../../../src/controllers/HealthController.js';
+import { HealthService } from '../../../src/services/HealthService.js';
 
 const { bind, to } = vi.hoisted(() => ({
   bind: vi.fn<(serviceIdentifier: symbol) => unknown>(),
@@ -26,7 +26,7 @@ describe('createContainer', () => {
   it('binds the service and the controller to their identifiers', () => {
     createContainer();
 
-    expect(bind.mock.calls).toEqual([[TYPES.HelloService], [TYPES.HelloController]]);
-    expect(to.mock.calls).toEqual([[HelloService], [HelloController]]);
+    expect(bind.mock.calls).toEqual([[TYPES.HealthService], [TYPES.HealthController]]);
+    expect(to.mock.calls).toEqual([[HealthService], [HealthController]]);
   });
 });

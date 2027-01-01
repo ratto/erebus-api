@@ -3,8 +3,8 @@ import 'reflect-metadata';
 
 import { Container } from 'inversify';
 
-import { HelloController } from '../controllers/HelloController.js';
-import { HelloService, type IHelloService } from '../services/HelloService.js';
+import { HealthController } from '../controllers/HealthController.js';
+import { HealthService, type IHealthService } from '../services/HealthService.js';
 import { TYPES } from './types.js';
 
 /**
@@ -15,8 +15,8 @@ import { TYPES } from './types.js';
 export function createContainer(): Container {
   const container = new Container();
 
-  container.bind<IHelloService>(TYPES.HelloService).to(HelloService);
-  container.bind<HelloController>(TYPES.HelloController).to(HelloController);
+  container.bind<IHealthService>(TYPES.HealthService).to(HealthService);
+  container.bind<HealthController>(TYPES.HealthController).to(HealthController);
 
   return container;
 }
