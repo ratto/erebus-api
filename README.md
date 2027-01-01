@@ -24,6 +24,7 @@ The API listens on port 3000. To use another port, copy `.env.example` to `.env`
 | `npm run lint` | Oxlint with type-aware rules; warnings fail |
 | `npm test` | Runs the Vitest suite once |
 | `npm run test:watch` | Runs Vitest in watch mode |
+| `npm run test:coverage` | Runs the suite with V8 coverage of `src/`; the HTML report is `coverage/index.html` |
 
 ## Example request
 
